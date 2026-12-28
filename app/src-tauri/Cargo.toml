@@ -1,0 +1,32 @@
+[package]
+name = "accessible-expression-menu"
+version = "0.1.0"
+description = "VRChat's expression menu as an ordinary, accessible window"
+edition = "2021"
+rust-version = "1.88"
+license = "Unlicense"
+publish = false
+
+[lib]
+name = "accessible_expression_menu"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+log = "0.4"
+serde = { version = "1", features = ["derive"] }
+tauri = { version = "2", features = [] }
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time"] }
+vrchat_osc = "3"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_UI_WindowsAndMessaging"] }
+
+[dev-dependencies]
+serde_json = "1"
+
+[profile.release]
+lto = "thin"
+strip = true

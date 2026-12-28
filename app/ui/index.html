@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Accessible Expression Menu</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Accessible Expression Menu</h1>
+
+      <p id="problem" role="alert" hidden></p>
+      <p id="connection" role="status">Starting…</p>
+
+      <section aria-labelledby="toggle-heading">
+        <h2 id="toggle-heading">Toggle</h2>
+        <form id="choose">
+          <label for="name">Bool parameter name</label>
+          <div class="row">
+            <input id="name" name="name" value="TestToggle" maxlength="256" required
+              autocomplete="off" autocapitalize="off" spellcheck="false" />
+            <button>Use this</button>
+          </div>
+        </form>
+        <p id="toggle-state" role="status"></p>
+        <div class="row">
+          <button id="on" class="large" type="button" disabled>Turn on</button>
+          <button id="off" class="large" type="button" disabled>Turn off</button>
+        </div>
+        <p id="error" role="alert"></p>
+      </section>
+
+      <section aria-labelledby="focus-heading">
+        <h2 id="focus-heading">Focus</h2>
+        <p id="mode"></p>
+        <button id="keep-focus" class="large" type="button" aria-describedby="keep-focus-help">Keep focus in VRChat</button>
+        <p id="keep-focus-help">
+          Keeps this window on top and stops it taking focus. The keyboard and
+          possibly screen readers won't work here until you click the button again
+          with a pointer. Restarting the app also returns to a normal window.
+        </p>
+        <h3 id="log-heading">Focus log</h3>
+        <p id="log-path"></p>
+        <ol id="log" tabindex="0" aria-labelledby="log-heading"></ol>
+      </section>
+    </main>
+  </body>
+</html>

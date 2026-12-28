@@ -1,0 +1,12 @@
+{
+  "identifier": "main",
+  "description": "Everything the interface may do: listen for state updates and call the four app commands.",
+  "windows": ["main"],
+  "permissions": [
+    "core:event:allow-listen",
+    "allow-get-state",
+    "allow-select-parameter",
+    "allow-set-toggle",
+    "allow-set-keep-focus"
+  ]
+}

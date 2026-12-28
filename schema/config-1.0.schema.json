@@ -1,0 +1,601 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VRChat accessible expression menu config",
+  "description": "Format 1.0. References between parts (parameters, menus, icons, control ids) must also be checked by the importer; JSON Schema cannot express them.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "formatVersion",
+    "source",
+    "avatar",
+    "parameters",
+    "rootMenu",
+    "menus"
+  ],
+  "properties": {
+    "format": {
+      "const": "vrc-accessible-menu"
+    },
+    "formatVersion": {
+      "type": "string",
+      "pattern": "^1\\.(0|[1-9][0-9]{0,3})$"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "exporterVersion",
+        "capture",
+        "complete"
+      ],
+      "properties": {
+        "exporterVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "capture": {
+          "enum": [
+            "authored",
+            "built"
+          ],
+          "description": "authored: menu assets as saved in the project. built: read late in the SDK build, after other build tools ran."
+        },
+        "complete": {
+          "type": "boolean",
+          "description": "false when the exporter knows or suspects that items are missing."
+        },
+        "buildTools": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "version": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              }
+            }
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        }
+      }
+    },
+    "avatar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 128,
+          "pattern": "^avtr_[0-9A-Za-z-]+$",
+          "description": "null when the avatar has never been uploaded."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "platform": {
+          "enum": [
+            "windows",
+            "android",
+            "ios"
+          ]
+        }
+      }
+    },
+    "parameters": {
+      "type": "array",
+      "maxItems": 8192,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "type"
+        ],
+        "properties": {
+          "name": {
+            "$ref": "#/$defs/parameterName"
+          },
+          "type": {
+            "enum": [
+              "Bool",
+              "Int",
+              "Float"
+            ]
+          },
+          "default": {
+            "type": "number"
+          },
+          "saved": {
+            "type": "boolean"
+          },
+          "synced": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "rootMenu": {
+      "$ref": "#/$defs/id"
+    },
+    "menus": {
+      "type": "object",
+      "maxProperties": 1024,
+      "propertyNames": {
+        "$ref": "#/$defs/id"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "controls"
+        ],
+        "properties": {
+          "controls": {
+            "type": "array",
+            "maxItems": 64,
+            "items": {
+              "$ref": "#/$defs/control"
+            }
+          }
+        }
+      }
+    },
+    "icons": {
+      "type": "object",
+      "maxProperties": 1024,
+      "propertyNames": {
+        "$ref": "#/$defs/id"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "mediaType",
+          "data"
+        ],
+        "properties": {
+          "mediaType": {
+            "const": "image/png"
+          },
+          "data": {
+            "type": "string",
+            "contentEncoding": "base64",
+            "maxLength": 174764,
+            "pattern": "^[A-Za-z0-9+/]+={0,2}$",
+            "description": "At most 128 KiB decoded."
+          }
+        }
+      }
+    },
+    "suggestions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "favourites": {
+          "type": "array",
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "presets": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "label",
+              "set"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "set": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 256,
+                "items": {
+                  "$ref": "#/$defs/assignment"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,64}$"
+    },
+    "parameterName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "description": "Final parameter name after all build tools. The app derives the OSC address; a config can never supply one."
+    },
+    "assignment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "parameter",
+        "value"
+      ],
+      "properties": {
+        "parameter": {
+          "$ref": "#/$defs/parameterName"
+        },
+        "value": {
+          "type": "number"
+        }
+      },
+      "description": "Bool parameters use 0 or 1."
+    },
+    "axis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "parameter"
+      ],
+      "properties": {
+        "parameter": {
+          "$ref": "#/$defs/parameterName"
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "icon": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "control": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "button",
+            "toggle",
+            "submenu",
+            "radial",
+            "twoAxis",
+            "fourAxis"
+          ]
+        }
+      },
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "type",
+            "label"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "type": {
+              "const": "button"
+            },
+            "label": {
+              "type": "string",
+              "maxLength": 128
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            },
+            "icon": {
+              "$ref": "#/$defs/id"
+            },
+            "hidden": {
+              "type": "boolean",
+              "default": false
+            },
+            "set": {
+              "$ref": "#/$defs/assignment"
+            }
+          },
+          "description": "Sends the value, then 0. Without set it is a label only."
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "type",
+            "label"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "type": {
+              "const": "toggle"
+            },
+            "label": {
+              "type": "string",
+              "maxLength": 128
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            },
+            "icon": {
+              "$ref": "#/$defs/id"
+            },
+            "hidden": {
+              "type": "boolean",
+              "default": false
+            },
+            "set": {
+              "$ref": "#/$defs/assignment"
+            }
+          },
+          "description": "On when the parameter equals the value; off sends 0. Without set it is a label only."
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "type",
+            "label",
+            "menu"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "type": {
+              "const": "submenu"
+            },
+            "label": {
+              "type": "string",
+              "maxLength": 128
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            },
+            "icon": {
+              "$ref": "#/$defs/id"
+            },
+            "hidden": {
+              "type": "boolean",
+              "default": false
+            },
+            "menu": {
+              "$ref": "#/$defs/id"
+            },
+            "whileOpen": {
+              "$ref": "#/$defs/assignment"
+            }
+          },
+          "description": "whileOpen is sent on entry and reset to 0 on exit."
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "type",
+            "label",
+            "value"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "type": {
+              "const": "radial"
+            },
+            "label": {
+              "type": "string",
+              "maxLength": 128
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            },
+            "icon": {
+              "$ref": "#/$defs/id"
+            },
+            "hidden": {
+              "type": "boolean",
+              "default": false
+            },
+            "value": {
+              "$ref": "#/$defs/axis"
+            },
+            "whileOpen": {
+              "$ref": "#/$defs/assignment"
+            }
+          },
+          "description": "Float, 0 to 1."
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "type",
+            "label",
+            "horizontal",
+            "vertical"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "type": {
+              "const": "twoAxis"
+            },
+            "label": {
+              "type": "string",
+              "maxLength": 128
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            },
+            "icon": {
+              "$ref": "#/$defs/id"
+            },
+            "hidden": {
+              "type": "boolean",
+              "default": false
+            },
+            "horizontal": {
+              "$ref": "#/$defs/axis"
+            },
+            "vertical": {
+              "$ref": "#/$defs/axis"
+            },
+            "whileOpen": {
+              "$ref": "#/$defs/assignment"
+            },
+            "directionLabels": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [],
+              "properties": {
+                "up": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "right": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "down": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "left": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                }
+              }
+            }
+          },
+          "description": "Two Floats, -1 to 1."
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "type",
+            "label",
+            "up",
+            "right",
+            "down",
+            "left"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "type": {
+              "const": "fourAxis"
+            },
+            "label": {
+              "type": "string",
+              "maxLength": 128
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            },
+            "icon": {
+              "$ref": "#/$defs/id"
+            },
+            "hidden": {
+              "type": "boolean",
+              "default": false
+            },
+            "up": {
+              "$ref": "#/$defs/axis"
+            },
+            "right": {
+              "$ref": "#/$defs/axis"
+            },
+            "down": {
+              "$ref": "#/$defs/axis"
+            },
+            "left": {
+              "$ref": "#/$defs/axis"
+            },
+            "whileOpen": {
+              "$ref": "#/$defs/assignment"
+            }
+          },
+          "description": "Four Floats, 0 to 1."
+        }
+      ]
+    }
+  }
+}

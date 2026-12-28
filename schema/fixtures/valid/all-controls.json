@@ -1,0 +1,249 @@
+{
+  "format": "vrc-accessible-menu",
+  "formatVersion": "1.0",
+  "source": {
+    "exporterVersion": "0.1.0",
+    "capture": "built",
+    "complete": true,
+    "buildTools": [
+      {
+        "name": "VRCFury"
+      }
+    ]
+  },
+  "avatar": {
+    "id": "avtr_00000000-0000-0000-0000-000000000000",
+    "name": "Example avatar",
+    "platform": "windows"
+  },
+  "parameters": [
+    {
+      "name": "Wave",
+      "type": "Bool",
+      "default": 0,
+      "saved": true,
+      "synced": true
+    },
+    {
+      "name": "VF_a1B2c3D4_Hoodie",
+      "type": "Bool",
+      "default": 1,
+      "saved": true,
+      "synced": true
+    },
+    {
+      "name": "Hair",
+      "type": "Int",
+      "default": 1,
+      "saved": true,
+      "synced": true
+    },
+    {
+      "name": "WardrobeOpen",
+      "type": "Bool",
+      "default": 0,
+      "saved": true,
+      "synced": true
+    },
+    {
+      "name": "Hue",
+      "type": "Float",
+      "default": 0.5,
+      "saved": true,
+      "synced": true
+    },
+    {
+      "name": "AdjustingHue",
+      "type": "Bool",
+      "default": 0,
+      "saved": true,
+      "synced": true
+    },
+    {
+      "name": "EarX",
+      "type": "Float",
+      "default": 0,
+      "saved": true,
+      "synced": true
+    },
+    {
+      "name": "EarY",
+      "type": "Float",
+      "default": 0,
+      "saved": true,
+      "synced": true
+    },
+    {
+      "name": "TailUp",
+      "type": "Float",
+      "default": 0,
+      "saved": true,
+      "synced": true
+    },
+    {
+      "name": "TailRight",
+      "type": "Float",
+      "default": 0,
+      "saved": true,
+      "synced": true
+    },
+    {
+      "name": "TailDown",
+      "type": "Float",
+      "default": 0,
+      "saved": true,
+      "synced": true
+    },
+    {
+      "name": "TailLeft",
+      "type": "Float",
+      "default": 0,
+      "saved": true,
+      "synced": true
+    }
+  ],
+  "rootMenu": "main",
+  "menus": {
+    "main": {
+      "controls": [
+        {
+          "id": "wave",
+          "type": "button",
+          "label": "Wave",
+          "set": {
+            "parameter": "Wave",
+            "value": 1
+          }
+        },
+        {
+          "id": "wardrobe",
+          "type": "submenu",
+          "label": "Wardrobe",
+          "icon": "clothes",
+          "menu": "wardrobe",
+          "whileOpen": {
+            "parameter": "WardrobeOpen",
+            "value": 1
+          }
+        },
+        {
+          "id": "hue",
+          "type": "radial",
+          "label": "Colour",
+          "description": "Shifts the outfit colour.",
+          "value": {
+            "parameter": "Hue"
+          },
+          "whileOpen": {
+            "parameter": "AdjustingHue",
+            "value": 1
+          }
+        },
+        {
+          "id": "ears",
+          "type": "twoAxis",
+          "label": "Ears",
+          "horizontal": {
+            "parameter": "EarX"
+          },
+          "vertical": {
+            "parameter": "EarY"
+          },
+          "directionLabels": {
+            "up": "Perk",
+            "down": "Droop",
+            "left": "Tilt left",
+            "right": "Tilt right"
+          }
+        },
+        {
+          "id": "tail",
+          "type": "fourAxis",
+          "label": "Tail",
+          "up": {
+            "parameter": "TailUp",
+            "label": "Raise"
+          },
+          "right": {
+            "parameter": "TailRight",
+            "label": "Right"
+          },
+          "down": {
+            "parameter": "TailDown",
+            "label": "Lower"
+          },
+          "left": {
+            "parameter": "TailLeft",
+            "label": "Left"
+          }
+        }
+      ]
+    },
+    "wardrobe": {
+      "controls": [
+        {
+          "id": "hoodie",
+          "type": "toggle",
+          "label": "Hoodie",
+          "set": {
+            "parameter": "VF_a1B2c3D4_Hoodie",
+            "value": 1
+          }
+        },
+        {
+          "id": "hair-short",
+          "type": "toggle",
+          "label": "Short hair",
+          "set": {
+            "parameter": "Hair",
+            "value": 1
+          }
+        },
+        {
+          "id": "hair-long",
+          "type": "toggle",
+          "label": "Long hair",
+          "set": {
+            "parameter": "Hair",
+            "value": 2
+          }
+        },
+        {
+          "id": "debug",
+          "type": "toggle",
+          "label": "Debug",
+          "hidden": true
+        }
+      ]
+    }
+  },
+  "icons": {
+    "clothes": {
+      "mediaType": "image/png",
+      "data": "iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAEUlEQVR4nGOwyTuBFTEMLQkAAeRcgWBJIUAAAAAASUVORK5CYII="
+    }
+  },
+  "suggestions": {
+    "favourites": [
+      "hoodie",
+      "wave"
+    ],
+    "presets": [
+      {
+        "id": "cosy",
+        "label": "Cosy",
+        "description": "Hoodie on, long hair.",
+        "set": [
+          {
+            "parameter": "VF_a1B2c3D4_Hoodie",
+            "value": 1
+          },
+          {
+            "parameter": "Hair",
+            "value": 2
+          }
+        ]
+      }
+    ]
+  }
+}
